@@ -1,110 +1,357 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Python Course</title>
+    <title>Advanced Python Course</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
-      
-        body {
+        * {
             margin: 0;
-            font-family: Arial, Helvetica, sans-serif;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-        
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background: #0b1120;
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.7;
+        }
+
+        /* Navbar */
         .navbar {
-            overflow: hidden;
-            background-color: #000; 
+            background: rgba(15, 23, 42, 0.9);
+            border-bottom: 1px solid #263449;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
         }
 
-        .navbar a {
-            float: left;
-            display: block;
-            color: #fff; 
-            text-align: center;
-            padding: 14px 16px;
-            text-decoration: none;
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: #a78bfa;
+            letter-spacing: 1px;
         }
 
-        .navbar a:hover {
-            background-color: #ddd; 
-            color: #000; 
+        .logo span {
+            color: white;
         }
 
-       
+        .nav-tag {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        /* Main Content */
         .content {
-            padding: 20px;
+            width: 100%;
+            max-width: 1100px;
+            margin: auto;
+            padding: 65px 25px 80px;
+            flex: 1;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(139, 92, 246, 0.15);
+            color: #c4b5fd;
+            border: 1px solid rgba(167, 139, 250, 0.3);
+            padding: 7px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            margin-bottom: 22px;
         }
 
         h1 {
-            color: #000; 
+            font-size: clamp(30px, 5vw, 46px);
+            font-weight: 800;
+            margin-bottom: 18px;
+            background: linear-gradient(90deg, #c4b5fd, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
 
-        p {
-            color: #333; 
+        .description {
+            max-width: 720px;
+            margin: auto;
+            color: #94a3b8;
+            font-size: 15px;
+            line-height: 1.9;
         }
 
+        /* Section Title */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .section-title {
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .exercise-count {
+            font-size: 12px;
+            color: #a78bfa;
+            background: rgba(139, 92, 246, 0.12);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+
+        /* Exercise Cards */
         .exercise-list {
-            list-style-type: none;
-            padding: 0;
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
         }
 
         .exercise-item {
-            margin-bottom: 10px;
+            background: #172238;
+            border: 1px solid #2a3850;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .exercise-item:hover {
+            transform: translateY(-5px);
+            border-color: #8b5cf6;
+            box-shadow: 0 12px 30px rgba(139, 92, 246, 0.12);
         }
 
         .exercise-link {
-            color: #007BFF; 
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px;
+            min-height: 105px;
             text-decoration: none;
-            margin-right: 15px;
+            color: white;
         }
 
+        .number {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .exercise-info {
+            flex: 1;
+        }
+
+        .exercise-info h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .exercise-info p {
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        .arrow {
+            color: #a78bfa;
+            font-size: 22px;
+            transition: transform 0.3s ease;
+        }
+
+        .exercise-item:hover .arrow {
+            transform: translateX(5px);
+        }
+
+        /* Footer */
         .footer {
-            background-color: #000; 
-            color: #fff;
             text-align: center;
-            padding: 3px; 
-            position: fixed;
-            bottom: 0;
-            width: 100%;
+            padding: 25px 15px;
+            border-top: 1px solid #263449;
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 30px;
+        }
+
+        .footer span {
+            color: #a78bfa;
+            font-weight: 600;
+        }
+
+        .footer p + p {
+            margin-top: 5px;
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 17px 20px;
+            }
+
+            .content {
+                padding: 45px 18px 60px;
+            }
+
+            .hero {
+                margin-bottom: 40px;
+            }
+
+            .exercise-list {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-tag {
+                font-size: 11px;
+            }
+
+            .section-title {
+                font-size: 19px;
+            }
         }
     </style>
 </head>
+
 <body>
 
-<div class="navbar">
-        <a>Python</a>
-</div>
-<div class="content">
-    <h1>Welcome to the Advanced Python Course</h1>
-    <p>Dear students, welcome to our Advanced Python course! Below, you will find exercises related to various Python topics. Please solve them in order to enhance your programming skills. Each exercise corresponds to a specific session in the course.</p>
+    <nav class="navbar">
+        <div class="logo">Python<span>.</span></div>
+        <div class="nav-tag">Advanced Programming Course</div>
+    </nav>
 
-    <ol class="exercise-list">
+    <main class="content">
 
-        <li class="exercise-item"><a href="https://docs.google.com/forms/d/e/1FAIpQLSfozW_ahj-tgw6Xsqz0ckDy3jClNyh_OLfPkJKH_vUC6NLGXA/viewform?usp=dialog" class="exercise-link">Exercise for Session 1 (Test Section)</a></li>
-        <li class="exercise-item"><a href="https://docs.google.com/forms/d/e/1FAIpQLSfPj7-B867JmpkVm-1ZFIoXLlBaUl-87C5UUP8pFZ25AHXCGQ/viewform?usp=dialog" class="exercise-link">Exercise for Session 1 (Coding Section)</a></li>
-        <li class="exercise-item"><a href="https://docs.google.com/forms/d/e/1FAIpQLSdWazVaUJzs0rvleTlSrdCSerOz7AGzC5jzNrrFzzZeTQ3-mg/viewform?usp=dialog" class="exercise-link">Exercise for Session 2 (Note App)</a></li>
-        <li class="exercise-item"><a href="https://docs.google.com/forms/d/e/1FAIpQLSdPA-MpLH_PbgrHHxnGIW8qA_baSSr3fzpaATvsOkMuFk6Ohg/viewform?usp=dialog" class="exercise-link">Exercise for Session 3 </a></li>
-        <li class="exercise-item"><a href="https://docs.google.com/forms/d/e/1FAIpQLSdpxEq7_wB5npltjagWgmZhbuC1v0rtkIM3UWIqxb0Zf31FDg/viewform?usp=sharing" class="exercise-link">Exercise for Flask </a></li>
-        <li class="exercise-item"><a href="https://docs.google.com/forms/d/e/1FAIpQLSe-nTsL4Rf8ew1-bzKghx5IL2y0n9Os4v7kMOWLVc8gD7sNKw/viewform?usp=dialog" class="exercise-link">Exercise for Flask </a></li>
+        <section class="hero">
+            <div class="hero-badge">🐍 Python Learning Journey</div>
 
-<!--   <li class="exercise-item"><a href="" class="exercise-link">Exercise for Session 3 ()</a></li>
-        <li class="exercise-item"><a href="" class="exercise-link">Exercise for Session 4 ()</a></li>
-        <li class="exercise-item"><a href="" class="exercise-link">Exercise for Session 5 ()</a></li>
-        <li class="exercise-item"><a href="" class="exercise-link">Exercise for Session 6 ()</a></li>
-        <li class="exercise-item"><a href="" class="exercise-link">Exercise for Session 7 ()</a></li>
-        <li class="exercise-item"><a href="" class="exercise-link">Exercise for Session 8 ()</a></li>
-        <li class="exercise-item"><a href="" class="exercise-link">Exercise for Session 9 ()</a></li>
-        <li class="exercise-item"><a href="" class="exercise-link">Exercise for Session 10 ()</a></li>
-        <li class="exercise-item"><a href="" class="exercise-link">Exercise for Session 11 ()</a></li>      -->
+            <h1>Advanced Python Course</h1>
 
-    </ol>
-</div>
+            <p class="description">
+                Dear students, welcome to our Advanced Python course!
+                Below, you will find exercises related to various Python topics.
+                Please solve them in order to enhance your programming skills.
+                Each exercise corresponds to a specific session in the course.
+            </p>
+        </section>
 
+        <div class="section-header">
+            <h2 class="section-title">📚 Course Exercises</h2>
+            <span class="exercise-count">6 Exercises</span>
+        </div>
 
-<div class="footer">
-    <p>&copy; 2023 Morteza Abbaszadeh</p>
-</div>
+        <ol class="exercise-list">
+
+            <li class="exercise-item">
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSfozW_ahj-tgw6Xsqz0ckDy3jClNyh_OLfPkJKH_vUC6NLGXA/viewform?usp=dialog"
+                   class="exercise-link" target="_blank" rel="noopener noreferrer">
+                    <div class="number">01</div>
+                    <div class="exercise-info">
+                        <h3>Session 1 - Test Section</h3>
+                        <p>Knowledge Assessment · Python</p>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+            </li>
+
+            <li class="exercise-item">
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSfPj7-B867JmpkVm-1ZFIoXLlBaUl-87C5UUP8pFZ25AHXCGQ/viewform?usp=dialog"
+                   class="exercise-link" target="_blank" rel="noopener noreferrer">
+                    <div class="number">02</div>
+                    <div class="exercise-info">
+                        <h3>Session 1 - Coding Section</h3>
+                        <p>Practical Programming · Python</p>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+            </li>
+
+            <li class="exercise-item">
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSdWazVaUJzs0rvleTlSrdCSerOz7AGzC5jzNrrFzzZeTQ3-mg/viewform?usp=dialog"
+                   class="exercise-link" target="_blank" rel="noopener noreferrer">
+                    <div class="number">03</div>
+                    <div class="exercise-info">
+                        <h3>Session 2 - Note App</h3>
+                        <p>Application Development</p>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+            </li>
+
+            <li class="exercise-item">
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSdPA-MpLH_PbgrHHxnGIW8qA_baSSr3fzpaATvsOkMuFk6Ohg/viewform?usp=dialog"
+                   class="exercise-link" target="_blank" rel="noopener noreferrer">
+                    <div class="number">04</div>
+                    <div class="exercise-info">
+                        <h3>Session 3</h3>
+                        <p>Advanced Python Practice</p>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+            </li>
+
+            <li class="exercise-item">
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSdpxEq7_wB5npltjagWgmZhbuC1v0rtkIM3UWIqxb0Zf31FDg/viewform?usp=sharing"
+                   class="exercise-link" target="_blank" rel="noopener noreferrer">
+                    <div class="number">05</div>
+                    <div class="exercise-info">
+                        <h3>Flask - Exercise 1</h3>
+                        <p>Web Development · Flask</p>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+            </li>
+
+            <li class="exercise-item">
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSe-nTsL4Rf8ew1-bzKghx5IL2y0n9Os4v7kMOWLVc8gD7sNKw/viewform?usp=dialog"
+                   class="exercise-link" target="_blank" rel="noopener noreferrer">
+                    <div class="number">06</div>
+                    <div class="exercise-info">
+                        <h3>Flask - Exercise 2</h3>
+                        <p>Web Development · Flask</p>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+            </li>
+
+        </ol>
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 <span>Morteza Abbaszadeh</span> · Advanced Python Course</p>
+        <p>Keep Learning, Keep Coding! 🚀</p>
+    </footer>
 
 </body>
 </html>
